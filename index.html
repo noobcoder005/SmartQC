@@ -5,17 +5,13 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-
 <div class="container">
     <h1>Smart Product Quality Check</h1>
-
     <p>Select an image and click check</p>
-
     <form action="/predict" method="POST" enctype="multipart/form-data">
         <input type="file" name="image" required><br>
         <button type="submit">Check Quality</button>
     </form>
-
     {% if result %}
         <div class="result">
             {{ result }}
@@ -23,6 +19,5 @@
         <img src="{{ image }}" width="150" alt="Uploaded Image">
     {% endif %}
 </div>
-
 </body>
 </html>
